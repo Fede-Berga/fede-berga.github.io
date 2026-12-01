@@ -1,4 +1,5 @@
 export const links = [
+	{ label: 'CV', href: '/cv.pdf' },
 	{ label: 'GitHub', href: 'https://github.com/Fede-Berga' },
 	{ label: 'ORCID', href: 'https://orcid.org/0009-0006-8503-1202' },
 	{ label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=I-QEsHAAAAAJ' },

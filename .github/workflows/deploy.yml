@@ -28,6 +28,13 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
+      # cv.pdf comes from the `latest` release of the private Fede-Berga/cv repo, whose
+      # Release workflow also triggers this one. Pull requests build without it.
+      - name: Download CV
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.CV_SITE_TOKEN }}
+        run: gh release download latest --repo Fede-Berga/cv --pattern cv.pdf --dir public
       - run: bun run build
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
