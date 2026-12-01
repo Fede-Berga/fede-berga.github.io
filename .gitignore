@@ -1,6 +1,9 @@
 # Build output
 dist/
 
+# Downloaded at deploy time from the Fede-Berga/cv release
+public/cv.pdf
+
 # Astro generated types and cache
 .astro/
 
